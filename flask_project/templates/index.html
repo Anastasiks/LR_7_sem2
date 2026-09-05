@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}
+Главная
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Главная страница</h2>
+
+    <p>
+        Добро пожаловать в мой учебный Flask-проект.
+        Здесь представлено простое многостраничное веб-приложение,
+        созданное с использованием Python, Flask, HTML и CSS.
+    </p>
+
+    <a class="button" href="{{ url_for('about') }}">
+        Подробнее о проекте
+    </a>
+</div>
+
+{% endblock %}

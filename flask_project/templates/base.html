@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Flask Project{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #2f5d8a;
+            color: white;
+            padding: 22px 0;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        header h1 {
+            margin: 0 0 15px 0;
+            font-size: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #244b70;
+        }
+
+        main {
+            max-width: 1000px;
+            min-height: 500px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #dddddd;
+        }
+
+        h2 {
+            color: #2f5d8a;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #444;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #2f5d8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background-color: #244b70;
+        }
+
+        .info {
+            background-color: #eef4fa;
+            border-left: 4px solid #2f5d8a;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .version {
+            padding: 12px 0;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .version:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            background-color: #e8ebee;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            main {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <h1>Мой Flask-проект</h1>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('about') }}">О проекте</a>
+            <a href="{{ url_for('changelog') }}">Лог изменений</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    Учебный Flask-проект, 2026
+</footer>
+
+</body>
+</html>
